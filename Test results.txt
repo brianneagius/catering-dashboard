@@ -1,0 +1,45 @@
+Offline QA copy only. No external calls or live records.
+PASS  Fictional order and 13 matching task IDs
+PASS  Reject invalid id
+PASS  Reject invalid scope
+PASS  Reject invalid owner
+PASS  Reject invalid due
+PASS  Reject invalid paymentVerified
+PASS  Reject invalid agreement
+PASS  Reject invalid accessApproved
+PASS  Reject invalid fictional
+PASS  Reject invalid connected
+PASS  Reject invalid outbound
+PASS  Reject missing audit step
+PASS  Reject a task belonging to another order
+PASS  Reject open handoff
+PASS  Missing date needs review
+PASS  Repeat submission is ignored
+PASS  Reply linked to same event is held for review
+PASS  Second event accepted
+PASS  Overdue quote visible
+PASS  Claim of payment insufficient
+PASS  Verified deposit still requires availability
+PASS  Verified booking removes reminder
+PASS  Closed inquiry excluded
+PASS  Failed intake leaves no partial record
+PASS  Text No blocks deposit confirmation
+PASS  Text Unpaid blocks handoff
+PASS  Agreement No blocks handoff
+PASS  Access No blocks handoff
+PASS  Cannot skip every step
+PASS  Today is valid
+PASS  Missing deposit deadline needs attention today
+PASS  Missing follow-up needs attention today
+PASS  Guests must be positive
+PASS  String availability cannot book
+PASS  Unsent quote cannot book
+PASS  String booked cannot book
+PASS  Reject missing isolation status
+PASS  Tests match dashboard code
+PASS  Starting totals
+PASS  Deposit cleared without booking
+PASS  Booking reduces open value
+PASS  Quote entered
+PASS  Cancellation clears overdue task
+PASS  Reset restores totals

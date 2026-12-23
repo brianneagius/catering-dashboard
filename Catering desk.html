@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; connect-src 'none'"><title>VirtualTab • Catering desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#193834;font:15px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}header{background:#123e39;color:white}header>div,main{max-width:1160px;margin:auto;padding:20px 4%}header>div,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header b{font-size:23px;letter-spacing:-1px}header span{color:#bfe9d9}h1{font:normal clamp(34px,5vw,54px)/1.05 Georgia;margin:12px 0}small,label{font-size:13px;color:#506b65}p{margin:6px 0 15px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:22px 0}.metrics div,article,details{background:#fff;border:1px solid #dce3dc;border-radius:14px;padding:17px}.metrics b{font:normal 32px Georgia;display:block;margin-top:5px}.metrics div:first-child{background:#d9efe4}button,select{font:inherit;background:white;color:inherit;border:1px solid #b7cdc5;border-radius:10px;padding:9px 13px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#1d5a50;color:white}nav{justify-content:flex-start;gap:7px;margin-bottom:14px}article{display:grid;grid-template-columns:1.45fr 1fr 1.3fr auto;gap:14px;align-items:center;margin:8px 0}article b,article small{display:block}article button{font-size:14px;min-width:105px}.urgent{color:#9c4029}.pill{display:inline-block;padding:3px 9px;background:#f0eee1;border-radius:7px;font-size:13px;font-weight:600}summary{cursor:pointer;font-weight:600}details{margin:18px 0}dialog{max-width:min(480px,94vw);width:100%;border:0;border-radius:18px;padding:24px;color:inherit}dialog::backdrop{background:#102c2870}dialog h2{font:30px Georgia;margin:10px 0}dialog button{margin:6px 3px}dialog label{display:block;margin:9px 0}footer{font-size:13px;color:#506b65;padding-bottom:20px}li{margin:5px 0}@media(max-width:750px){article{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr}header span{font-size:13px}button{font-size:14px}.metrics div{padding:12px}}
+</style>
+<header><div><b>VirtualTab <span> / Catering</span></b><span>QA copy · Offline demo · Fictional events · No email</span></div></header>
+<main><div class="row"><h1>Today’s event desk</h1><button id="reset">Reset demo</button></div>
+<p>Saturday, December 19, 2026 &nbsp; · &nbsp; Sample day at Juniper Table Catering</p>
+<section class="metrics" id="metrics" aria-live="polite"></section><nav id="filters" aria-label="Event filters"></nav><section id="list"></section>
+<details><summary>Back office &nbsp; / &nbsp; Sample order and handoff</summary><div id="audit"></div></details>
+<footer>All data is fictional. Changes stay in this tab and disappear on reload. Amounts are quotes, not collected revenue. Staff verify payments in their own invoice system.</footer></main>
+<dialog id="detail"><div id="panel"></div><button id="close">Close</button></dialog>
+<script>
+const day=86400000;
+function permit(o,tasks){
+ const errors=[];
+ for(const k of ['id','owner','due','scope'])if(!o[k])errors.push(k);
+ if(o.agreement!==true||o.paymentVerified!==true||o.accessApproved!==true)errors.push('clearance');
+ if(o.fictional!==true||o.connected!==false||o.outbound!==false)errors.push('isolation');
+ if(tasks.length!==13||new Set(tasks.map(t=>t.step)).size!==13||tasks.some(t=>t.order!==o.id||!Number.isInteger(t.step)||t.step<1||t.step>13||!t.owner||!t.due||(t.state!=='Done'&&!(t.step===5&&t.state==='Out of scope'))))errors.push('handoff');
+ return errors;
+}
+function intake(list,e){
+ if(!e.id||!e.order||!e.sourceId||e.fictional!==true)throw Error('invalid intake');
+ if(list.some(x=>x.order===e.order&&(x.id===e.id||x.sourceId===e.sourceId)))return false;
+ list.push({...e});return true;
+}
+function stage(e){
+ if(e.closed===true)return 'Closed';
+ if(!Number.isInteger(e.date)||!Number.isInteger(e.guests)||e.guests<1||!e.owner?.trim()||!e.location?.trim())return 'Needs details';
+ if(e.booked===true&&e.available===true&&e.sent===true&&(!e.deposit||e.verified===true))return 'Booked';
+ if(e.deposit&&e.verified!==true)return 'Deposit due';
+ if(e.verified===true)return 'Confirm booking';
+ if(e.sent===true)return 'Quote sent';
+ return 'New';
+}
+function due(e){
+ const s=stage(e);
+ if(['Closed','Booked'].includes(s))return null;
+ const dayDue=s==='Deposit due'?e.depositDay:e.follow;
+ return Number.isInteger(dayDue)?dayDue:0;
+}
+const order={id:'DEMO-001',owner:'Alex',due:'2026-12-19',scope:'Fictional catering review',agreement:true,paymentVerified:true,accessApproved:true,fictional:true,connected:false,outbound:false};
+const steps=['Confirm client and channels','Agree on audit limits','Confirm access and priorities','Review simulated inbox','Review Instagram DMs','Choose statuses and check duplicates','Search the event list','Log missing requests','Assign next actions','Verify the event list','Reconcile totals','Review priorities','Confirm handoff'];
+const tasks=steps.map((name,i)=>({order:order.id,step:i+1,name,owner:order.owner,due:order.due,state:i===4?'Out of scope':'Done'}));
+const examples=[
+['Winter reception','Email','Linden Hall',95,28,4500,-1,0,null,'Check whether the revised quote was reviewed.',{sent:true}],
+['Studio lunch','Phone','West Studio',35,5,1200,0,600,0,'Check the invoice for the deposit.',{sent:true,available:true}],
+['Garden brunch','Website','Garden room',45,null,0,0,0,null,'Confirm the event date before quoting.',{}],
+['Team dinner','Email','Park Center',55,19,2100,2,0,null,'Review availability and prepare an estimate.',{}],
+['Alumni supper','Website','River House',80,31,3800,3,950,3,'Verify the deposit with the office.',{available:false,sent:true}],
+['Holiday buffet','Phone','Mill Loft',70,4,3200,0,800,-4,'Confirm final headcount on the event sheet.',{sent:true,booked:true,available:true,verified:true}],
+['Closing lunch','Email','Old Town',20,22,780,-2,0,null,'Customer cancelled.',{closed:true}],
+['Spring banquet','Email','Oak Room',88,90,3950,4,0,null,'Review quote after the menu meeting.',{sent:true}]];
+function sample(){let rows=[];examples.forEach(([name,source,location,guests,date,quote,follow,deposit,depositDay,next,flags],i)=>intake(rows,{name,source,location,guests,date,quote,follow,deposit,depositDay,next,...flags,order:order.id,id:'EV-10'+i,sourceId:'sample-'+i,owner:i%2?'Casey':'Alex',fictional:true}));return rows}
+const $=id=>document.getElementById(id),money=x=>'$'+x.toLocaleString('en-US'),dateText=n=>n==null?'Date needed':new Date(Date.UTC(2026,11,19+n)).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric'});
+let events=sample(),view='Open';
+const openEvent=e=>!['Closed','Booked'].includes(stage(e)),urgent=e=>due(e)!=null&&due(e)<=0;
+const filters={'Open':openEvent,'Due now':urgent,'Quotes':e=>stage(e)==='Quote sent','Deposits':e=>stage(e)==='Deposit due','Booked':e=>stage(e)==='Booked','Closed':e=>stage(e)==='Closed'};
+function render(){
+if(permit(order,tasks).length)throw Error('Handoff incomplete');
+let sum=(rows,k)=>money(rows.reduce((s,e)=>s+e[k],0));
+$('metrics').innerHTML=[['Due now',events.filter(urgent).length],['Open quote value',sum(events.filter(e=>openEvent(e)&&e.sent===true),'quote')],['Deposits pending',sum(events.filter(filters.Deposits),'deposit')],['Booked events',events.filter(filters.Booked).length]].map(([t,v])=>'<div><small>'+t+'</small><b>'+v+'</b></div>').join('');
+$('filters').innerHTML=Object.keys(filters).map(k=>'<button aria-pressed="'+(view===k)+'" data-view="'+k+'">'+k+' · '+events.filter(filters[k]).length+'</button>').join('');
+$('list').innerHTML=events.filter(filters[view]).sort((a,b)=>(due(a)??999)-(due(b)??999)).map(e=>'<article><div><b>'+e.name+'</b><small>'+dateText(e.date)+' · '+e.guests+' guests · '+e.source+'</small></div><div><span class="pill">'+stage(e)+'</span><small>'+(e.quote?money(e.quote)+' quote':'No quote yet')+'</small></div><div>'+e.next+'<small class="'+(urgent(e)?'urgent':'')+'">'+e.owner+' · '+(due(e)==null?stage(e):due(e)<0?'Overdue since '+dateText(due(e)):due(e)===0?'Due today':'Due '+dateText(due(e)))+'</small></div><button data-event="'+e.id+'">Review</button></article>').join('')||'<p>No events in this view.</p>';
+$('audit').innerHTML='<p>'+order.id+' · '+order.owner+' · '+order.due+' · Simulated agreement, payment and access approval. These are sample statuses only.</p><ol>'+tasks.map(t=>'<li>'+t.name+' — '+t.state+'</li>').join('')+'</ol>';
+}
+$('filters').onclick=ev=>{if(ev.target.dataset.view){view=ev.target.dataset.view;render()}};
+$('list').onclick=ev=>{const e=events.find(x=>x.id===ev.target.dataset.event);if(!e)return;
+const btn=(a,t)=>'<button data-act="'+a+'">'+t+'</button>';
+$('panel').innerHTML='<small>'+e.id+' · '+e.owner+' · '+stage(e)+'</small><h2>'+e.name+'</h2><p>'+e.location+' · '+dateText(e.date)+' · '+e.guests+' guests</p><p>'+e.next+'</p><p>Deposit '+(e.deposit?money(e.deposit)+(e.verified===true?' verified':' due '+dateText(e.depositDay)):'not required')+'</p>'+(openEvent(e)?(e.deposit&&e.verified!==true?btn('verify','Simulate verified deposit'):'')+(!e.available?btn('available','Confirm availability'):'')+(e.available===true&&Number.isInteger(e.date)&&(!e.deposit||e.verified===true)&&e.sent===true&&stage(e)!=='Needs details'?btn('book','Mark booked'):'')+(!Number.isInteger(e.date)?btn('date','Set sample date to Jan 16'):'')+(e.sent!==true&&Number.isInteger(e.date)?btn('quote','Log sample quote'):'')+(e.sent&&!e.deposit?btn('later','Review tomorrow'):'')+btn('archive','Close inquiry'):'');
+$('panel').onclick=ev=>{let a=ev.target.dataset.act;if(!a)return;
+if(a==='verify'){e.verified=true;e.next=e.available?'Confirm booking.':'Check availability before booking.';e.follow=0}
+if(a==='available'){e.available=true;if(e.verified===true)e.next='Confirm booking.'}
+if(a==='book'&&e.available===true&&Number.isInteger(e.date)&&(!e.deposit||e.verified===true)&&e.sent===true&&stage(e)!=='Needs details'){e.booked=true;e.next='Prepare event sheet.'}
+if(a==='date'){e.date=28;e.next='Prepare estimate.'}
+if(a==='quote'){e.quote=e.quote||1350;e.sent=true;e.follow=2;e.next='Review quote status.'}
+if(a==='later')e.follow=1;
+if(a==='archive'){e.closed=true;e.next='Inquiry closed.'}
+$('detail').close();render()};$('detail').showModal()};
+$('close').onclick=()=>$('detail').close();$('reset').onclick=()=>{events=sample();view='Open';render()};render();
+</script></html>
