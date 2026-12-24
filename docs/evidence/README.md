@@ -15,13 +15,13 @@ conducted during the development of the Catering Dashboard.
 | EV-003 | Record search and upsert execution | [View evidence](Replay.jpg) |
 | EV-004 | Restricted form access configuration | [View evidence](Restricted-form.jpg) |
 | EV-005 | Gmail automation operational status | [View evidence](Gmail-off.jpg) |
-| EV-006 | Gmail and Airtable integration execution | [View evidence](Gmail-run.jpg) |
+| EV-007 | Recorded results of 44 passing automated checks | [Test results](../../Test%20results.txt) |
 | EV-007 | Recorded results of 44 passing automated checks | [Test results](../Test%20results.txt) |
 
 ## Related Documentation
 
-- [QA Test Cases](../docs/test-cases.md)
-- [Defect Reports and Resolutions](../docs/defect-reports.md)
+- [QA Test Cases](../test-cases.md)
+- [Defect Reports and Resolutions](../defect-reports.md)
 
 ## Evidence Scope
 
