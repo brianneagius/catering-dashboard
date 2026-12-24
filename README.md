@@ -203,3 +203,27 @@ and data validation.
 This repository documents the technical implementation,
 quality assurance activities, validation controls, and
 development decisions supporting the application.
+
+
+## Technical Documentation
+
+- [QA Test Cases](docs/test-cases.md)
+- [Defect Reports and Resolutions](docs/defect-reports.md)
+- [QA Testing Evidence](docs/evidence/README.md)
+- [Automated Test Runner](verify.cjs)
+- [Business Logic and Validation Rules](checks.js)
+- [Latest Automated Test Results](docs/evidence/EV-008-automated-retest-2026-12-24.txt)
+
+## Latest Automated Test Execution
+
+- Execution date: December 24, 2026
+- Environment: macOS, ARM64
+- Node.js: v26.15.1
+- npm: 11.21.3
+- Total automated checks: 44
+- Passed: 44
+- Failed: 0
+- Pass rate: 100%
+
+Testing was successfully reproduced in an isolated local
+environment using simulated application data.
