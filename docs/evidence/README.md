@@ -17,6 +17,8 @@ conducted during the development of the Catering Dashboard.
 | EV-005 | Gmail automation operational status | [View evidence](Gmail-off.jpg) |
 | EV-006 | Gmail and Airtable integration execution | [View evidence](Gmail-run.jpg) |
 | EV-007 | Recorded results of 44 passing automated checks | [Test results](../../Test%20results.txt) |
+| EV-008 | Local automated regression testing — December 24, 2026 (44/44 passed) | [Retest results](EV-008-automated-retest-2026-12-24.txt) |
+
 
 ## Related Documentation
 
